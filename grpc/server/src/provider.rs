@@ -5,15 +5,16 @@ use std::net::SocketAddr;
 use std::sync::Arc;
 use tokio::net::TcpListener;
 use tokio::sync::Mutex;
-use tonic::codegen::tokio_stream::wrappers::TcpListenerStream;
 use tonic::service::Routes;
 use tonic::transport::Server;
+use tonic::transport::server::TcpIncoming;
 
 pub struct Provider<'a> {
     done: Arc<Mutex<Option<tokio::sync::watch::Sender<Option<()>>>>>,
     config: Config,
     routes: Routes,
     reflection_fds: Vec<&'a [u8]>,
+    tcp_nodelay: Option<bool>,
 }
 
 const DEFAULT_REFLECTION_FDS_CAPACITY: usize = 8;
@@ -26,6 +27,7 @@ impl<'a> Provider<'a> {
             config: Config::default(),
             routes: Routes::builder().routes(),
             reflection_fds: Vec::with_capacity(DEFAULT_REFLECTION_FDS_CAPACITY),
+            tcp_nodelay: Some(true),
         }
     }
 
@@ -39,6 +41,12 @@ impl<'a> Provider<'a> {
 
     pub fn with_reflection_fds(mut self, fds: &'a [u8]) -> Self {
         self.reflection_fds.push(fds);
+
+        self
+    }
+
+    pub fn with_tcp_nodelay(mut self, nodelay: bool) -> Self {
+        self.tcp_nodelay = Some(nodelay);
 
         self
     }
@@ -60,7 +68,7 @@ impl<'a> Observable for Provider<'a> {
         )
         .await?;
 
-        let tcp_listener_incoming = TcpListenerStream::new(tcp_listener);
+        let tcp_listener_incoming = TcpIncoming::from(tcp_listener).with_nodelay(self.tcp_nodelay);
 
         let (done_tx, mut done_rx) = tokio::sync::watch::channel(None);
         self.done.lock().await.replace(done_tx);
