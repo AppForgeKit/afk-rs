@@ -23,55 +23,55 @@ description = "Application forge kit (afk)"
 repository = "https://github.com/AppForgeKit/afk-rs"
 
 [workspace.dependencies.async-trait]
-version = "^0.1.89"
+version = "^0.1.92"
 
 [workspace.dependencies.axum]
 version = "^0.8.9"
 
 [workspace.dependencies.http]
-version = "^1.4.2"
+version = "^1.6.0"
 
 [workspace.dependencies.prost]
-version = "^0.14.4"
+version = "^0.14.6"
 
 [workspace.dependencies.reqwest]
-version = "^0.13.4"
+version = "^0.13.5"
 
 [workspace.dependencies.serde]
-version = "^1.0.228"
+version = "^1.0.230"
 
 [workspace.dependencies.signal-hook]
-version = "^0.4.4"
+version = "^0.4.6"
 
 [workspace.dependencies.sentry-tracing]
-version = "^0.49.3"
+version = "^0.49.6"
 
 [workspace.dependencies.thiserror]
-version = "^2.0.18"
+version = "^2.0.21"
 
 [workspace.dependencies.tokio]
-version = "^1.52.3"
+version = "^1.54.1"
 
 [workspace.dependencies.tonic]
-version = "^0.14.6"
+version = "^0.14.9"
 
 [workspace.dependencies.tonic-prost]
-version = "^0.14.6"
+version = "^0.14.9"
 
 [workspace.dependencies.tonic-prost-build]
-version = "^0.14.6"
+version = "^0.14.9"
 
 [workspace.dependencies.tonic-reflection]
-version = "^0.14.6"
+version = "^0.14.9"
 
 [workspace.dependencies.toml]
-version = "^1.1.2"
+version = "^1.2.3"
 
 [workspace.dependencies.tower]
 version = "^0.5.3"
 
 [workspace.dependencies.tower-http]
-version = "^0.6.11"
+version = "^0.7.1"
 
 [workspace.dependencies.tower-service]
 version = "^0.3.3"
@@ -86,10 +86,10 @@ version = "^0.2.5"
 version = "^0.3.23"
 
 [workspace.dependencies.url]
-version = "^2.5.8"
+version = "^2.5.9"
 
 [workspace.dependencies.config]
-version = "^0.15.25"
+version = "^0.15.27"
 default-features = false
 features = ["toml", "json", "yaml"]
 
