@@ -1,8 +1,9 @@
+use std::io::Write;
 use tracing_appender::{non_blocking, non_blocking::WorkerGuard};
 use tracing_subscriber::{EnvFilter, filter::LevelFilter, fmt, prelude::*};
 
-pub fn init() -> WorkerGuard {
-    let (writer, guard) = non_blocking(std::io::stdout());
+pub fn init<T: Write + Send + 'static>(dst: T) -> WorkerGuard {
+    let (writer, guard) = non_blocking(dst);
 
     let subscriber = tracing_subscriber::registry().with(
         fmt::layer()

@@ -54,7 +54,7 @@ impl FromRef<AppState> for service::Service {
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let _tracing_log_guard = app_forge_kit_telemetry_tracing::log::init();
+    app_forge_kit_telemetry_tracing::log_init_stdout!();
 
     unsafe {
         std::env::set_var("APP|GRPC|CLIENTS|ECHO|METADATA|GRPC-SERVICE", "test-env");
